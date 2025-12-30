@@ -484,7 +484,12 @@ with gr.Blocks(css=css) as demo:
                     value=50,
                 )
 
-        gr.Examples(examples=examples, inputs=[prompt], outputs=[result, seed], fn=infer, cache_examples=False)
+        gr.Examples(examples=examples, 
+                    inputs=[prompt], 
+                    outputs=[result, seed], 
+                    fn=infer, 
+                    cache_examples=True,
+                    cache_mode="lazy",)
 
     gr.on(
         triggers=[run_button.click, prompt.submit],
